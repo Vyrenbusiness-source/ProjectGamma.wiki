@@ -28,8 +28,35 @@ How ProjectGamma fits together.
 
 | Port | What | Bound to |
 |---|---|---|
-| 7891 | desktop static frontend (python http.server or npx) | localhost |
-| 7892 | sync-server (HTTP + WS) | 0.0.0.0 (all interfaces) |
+| 7892 | sync-server (HTTP + WS + static desktop-app) | 0.0.0.0 (all interfaces) |
+
+Since v1.1 the sync-server also serves the desktop-app static (`express.static(../desktop-app/)`). The old split `:7891` + `:7892` setup is no longer needed — a normal user only opens `http://localhost:7892/`. The optional Cloudflare-Tunnel lifts the server onto a `*.trycloudflare.com` URL without any port-forward, so collaborators outside your LAN can join too.
+
+## Desktop overview layout
+
+The project overview tab is intentionally compact — four blocks aligned with the mobile mockup:
+
+```
+┌──────────────────┐  ┌──────────────────┐
+│ ONBOARDING       │  │ MINI-CHAT         │
+│ 3 steps          │  │ last 3 msgs + input│
+└──────────────────┘  └──────────────────┘
+
+┌─────┬─────┬─────┬─────┐
+│tasks│rules│ideas│ ⚡  │   ← stat-chips (click = tab switch)
+└─────┴─────┴─────┴─────┘
+
+┌──────────────────┐  ┌──────────────────┐
+│ SUGGESTIONS      │  │ NOTES             │
+│                  │  ├──────────────────┤
+│                  │  │ APPOINTMENTS      │
+└──────────────────┘  └──────────────────┘
+
+┌────────── BUGS (collapsed when empty) ───────────┐
+└──────────────────────────────────────────────────┘
+```
+
+Goals + file-tree + tech + path live in a dedicated **Project-Details modal**, reachable via `⋯ → ✎ projekt-details` or by clicking the small `ziele:` preview line under the project description.
 
 ## State model
 

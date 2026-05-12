@@ -9,7 +9,14 @@ Common issues and how to fix them.
 2. Make sure phone + desktop are on the **same** Wi-Fi (no guest network)
 3. Allow port 7892 in the Windows Firewall (`netsh advfirewall firewall add rule name="PG" dir=in action=allow protocol=TCP localport=7892`)
 4. If you have VPN/ZeroTier: disconnect it on the desktop — the QR may have picked up a tunnel IP. Server now ranks home subnets first, but a fresh QR after disabling helps
-5. Fallback: USB tunnel — `adb reverse tcp:7892 tcp:7892`, then use `host=localhost` manually
+5. **Bypass LAN entirely**: start the Cloudflare-Tunnel in the pairing dialog (`+ handy verbinden → 🌐 internet-tunnel`). QR will encode the tunnel URL and the phone works from any network
+6. Fallback: USB tunnel — `adb reverse tcp:7892 tcp:7892`, then use `host=localhost` manually
+
+### Cloudflare-Tunnel fails to start
+- First start downloads `cloudflared` (~25 MB) into `sync-server/bin/`. Check your internet
+- Corporate firewall blocking outbound to `*.cloudflare.com`? Tunnel needs that
+- macOS auto-download is intentionally disabled — install via `brew install cloudflared` and the server picks it up from `$PATH` (TODO)
+- Status: `GET /api/tunnel/status` returns `{ status, url, error }` — `error` field has the cloudflared stderr message
 
 ### "server nicht erreichbar"
 The mobile app cycles through 4 fallback stages (primary host → alt hosts → public-IP → LAN-scan). If all fail:

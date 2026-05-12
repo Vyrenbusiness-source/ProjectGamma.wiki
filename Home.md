@@ -4,6 +4,8 @@
 
 **Repo**: [Vyrenbusiness-source/ProjectGamma](https://github.com/Vyrenbusiness-source/ProjectGamma)
 
+> **Quick start**: clone the repo, double-click `start.bat`, browser opens at `http://localhost:7892/`. Only requirement is Node.js — everything else is auto-installed on first run.
+
 ---
 
 ## What is ProjectGamma?
@@ -21,6 +23,8 @@ A project manager that embeds **Claude Code** (Anthropic CLI) as an autonomous a
 | ✨ **AI-Scaffold** | When creating a new project, Claude expands your idea + generates goals/tasks/rules/files |
 | 📱 **Mobile + Desktop** | Identical functionality, live sync via WebSocket |
 | 🔌 **8 MCPs** | filesystem, sequential-thinking, context7, puppeteer, code-runner, ref-tools, fetch, github |
+| 🌐 **Cloudflare-Tunnel** | One-click internet-tunnel — team can join from outside your LAN/WLAN, no port-forwarding required |
+| 🧹 **Clean Overview** | 4-block layout: onboarding · mini-chat · stat-chips · suggestions + notes/appointments. Project-details (goals, file-tree, path) in dedicated modal |
 
 ## Stack
 

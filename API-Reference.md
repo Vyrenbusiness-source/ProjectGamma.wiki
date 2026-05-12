@@ -2,6 +2,8 @@
 
 All HTTP endpoints exposed by `sync-server`. Default port: **7892**.
 
+> Since v1.1 the sync-server also serves the **desktop UI** as static files at `/` — so a normal user only needs port 7892. Open `http://localhost:7892/` in a browser. The old `:7891` python/npx separate server is no longer required.
+
 ## Authentication
 
 All authenticated endpoints expect:
@@ -22,16 +24,18 @@ No auth. Returns server status.
 ```
 
 ### `GET /api/network-info`
-No auth. Returns connect routes (LAN IPs sorted by home-network ranking, UPnP, public IP).
+No auth. Returns connect routes (sorted: cloudflare > UPnP > public-ip > LAN), plus the current tunnel state.
 ```json
 {
   "port": 7892,
   "ips": ["192.168.0.197", "192.168.66.183"],
   "routes": [
+    { "kind": "cloudflare", "url": "https://x.trycloudflare.com", "public": true, "scheme": "wss" },
     { "kind": "upnp", "url": "http://203.0.113.42:7892", "public": true },
     { "kind": "public-ip", "url": "http://203.0.113.42:7892", "needsPortForward": true },
     { "kind": "lan", "url": "http://192.168.0.197:7892", "public": false }
-  ]
+  ],
+  "tunnel": { "status": "active", "url": "https://x.trycloudflare.com" }
 }
 ```
 
@@ -40,13 +44,14 @@ No auth. Returns connect routes (LAN IPs sorted by home-network ranking, UPnP, p
 ## Pairing (legacy device tokens)
 
 ### `POST /api/pair/init`
-No auth. Generates a 6-digit pairing code + QR payload (with embedded LAN IPs + public IP).
+No auth. Generates a 6-digit pairing code + QR payload. If the Cloudflare-Tunnel is active, the QR encodes the tunnel host + `scheme=wss&port=443` (mobile connects via internet, no LAN required).
 ```json
 {
   "code": "VP793K",
   "expiresAt": 1234,
-  "qrPayload": "pgamma://pair?host=…&port=…&code=…&pub=…&hosts=…",
-  "publicIp": "203.0.113.42"
+  "qrPayload": "pgamma://pair?port=443&code=VP793K&scheme=wss&host=x.trycloudflare.com&pub=203.0.113.42",
+  "publicIp": "203.0.113.42",
+  "tunnel": { "status": "active", "url": "https://x.trycloudflare.com" }
 }
 ```
 
@@ -155,6 +160,26 @@ AI-Scaffold for new projects. Two modes:
 { "mode": "scaffold", "description": "...", "name": "..." }
 ```
 Returns structured JSON (see [[AI Scaffold]]).
+
+---
+
+## Internet-Tunnel (Cloudflare Quick-Tunnel)
+
+Optional outbound tunnel that exposes the sync-server on a `*.trycloudflare.com` URL — works from any network, no port-forwarding or public IP needed.
+
+### `GET /api/tunnel/status`
+No auth. Returns current tunnel state.
+```json
+{ "status": "idle|starting|active|error|stopped", "url": "https://x.trycloudflare.com", "error": null, "startedAt": 1234 }
+```
+
+### `POST /api/tunnel/start`
+Desktop session required. On first call, auto-downloads the cloudflared binary (~25 MB) into `sync-server/bin/`, then spawns the tunnel and parses the URL from stderr. Returns the same shape as `/status` once the URL is detected (up to 30 s).
+
+### `POST /api/tunnel/stop`
+Desktop session required. Kills the cloudflared process.
+
+**Auto-start**: set env `PG_CLOUDFLARE=1` before launching `node server.js` to have the tunnel start on boot.
 
 ---
 

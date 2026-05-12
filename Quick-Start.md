@@ -6,30 +6,21 @@ Get ProjectGamma running in under 5 minutes.
 
 ### Prerequisites
 
-- **Node.js ≥ 20** — [download](https://nodejs.org/)
-- **Python 3** OR **npx** — for serving the desktop frontend (one is enough)
+- **Node.js ≥ 20** — [download](https://nodejs.org/) — that's it. Nothing else.
 - (optional) **Claude Code CLI** — auto-installs from Settings if missing
 
 ### Run
 
-Two ways:
-
-**A) From release zip** (recommended for end users)
-1. Extract `release/ProjectGamma/`
-2. Double-click `Start ProjectGamma.bat`
-3. Browser opens at `http://localhost:7891`
-
-**B) From git clone** (for developers)
 ```sh
 git clone https://github.com/Vyrenbusiness-source/ProjectGamma.git
-cd ProjectGamma/sync-server
-npm install
-node server.js
-# in another terminal:
-cd ../desktop-app
-python -m http.server 7891
-# open http://localhost:7891
+cd ProjectGamma
+# Double-click start.bat — or from cmd:
+start.bat
 ```
+
+On first run `start.bat` auto-installs the server dependencies (~30–60 s), then starts the sync-server and opens your browser at `http://localhost:7892/`. Subsequent runs skip the install.
+
+> No Python, no `npx http-server`, no second terminal — the sync-server hosts the desktop UI itself.
 
 ### First steps
 
@@ -66,6 +57,7 @@ Two paths:
 
 | Method | How |
 |---|---|
+| **🌐 Internet-Tunnel** (recommended) | In `+ handy verbinden` toggle `internet-tunnel` to `▶ start` — auto-downloads cloudflared, generates a `*.trycloudflare.com` URL the QR encodes. Works on 4G, hotel WiFi, anywhere |
 | **USB tunnel** | `start.bat` runs `adb reverse tcp:7892 tcp:7892` — phone connects via `localhost` |
 | **Public IP** | If router port-forwarded 7892, the QR includes your public IP; mobile auto-falls-back |
 | **LAN auto-discovery** | If WLAN host changes (new router), mobile scans `192.168.x.x` candidates |
@@ -77,7 +69,7 @@ If nothing works → check Windows firewall (port 7892 inbound rule) + verify yo
 ## Verification
 
 After setup, this should work:
-- ✅ Desktop browser shows `localhost:7891` with the project list
+- ✅ Desktop browser shows `localhost:7892/` with the project list
 - ✅ Mobile app shows the same project list after pairing
 - ✅ Adding a task on mobile appears on desktop within ~500ms
 - ✅ Chat messages flow both directions live

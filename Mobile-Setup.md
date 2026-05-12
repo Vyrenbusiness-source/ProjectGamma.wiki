@@ -42,6 +42,18 @@ adb reverse tcp:7892 tcp:7892
 ```
 Now `http://localhost:7892` on the phone reaches the desktop. Open the QR with `host=localhost` or enter manually.
 
+### 4. Internet-Tunnel (Cloudflare) — works from anywhere
+
+If your phone is on **mobile data** or you're **not at home**, none of the LAN routes work. Solution: enable the Cloudflare-Tunnel on desktop:
+
+1. Desktop: **+ handy verbinden** → toggle `🌐 internet-tunnel` to `▶ start` (~30 s first time, auto-downloads cloudflared)
+2. The QR now encodes a `https://<random>.trycloudflare.com` URL with `scheme=wss&port=443`
+3. Mobile: scan QR like before — app talks HTTPS to the tunnel
+4. Works on 4G, hotel WiFi, anywhere with internet
+5. Toggle off when you're done — URL disappears, mobile drops back to LAN
+
+The tunnel is the **most reliable** path when you don't control the router (no UPnP, no port-forward).
+
 ## When pairing fails
 
 The app has a 4-stage fallback:

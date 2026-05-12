@@ -21,6 +21,18 @@ Two parallel auth mechanisms — both go through the same `authMw`:
 ### Bootstrap rule
 The **first** user to register becomes **owner of all existing projects** automatically. To prevent strangers from claiming a public server, **the first registration must come from `localhost`** (HTTP 403 otherwise). Once one user exists, registration is open from any IP.
 
+### Team across the internet (Cloudflare-Tunnel)
+
+Team members do **not** need to share a LAN/WLAN. In the **+ handy verbinden** modal there's a toggle `🌐 internet-tunnel`:
+
+1. Owner clicks `▶ start` → server downloads `cloudflared` binary (once, ~25 MB) and starts a quick-tunnel
+2. A `https://<random>.trycloudflare.com` URL appears
+3. The QR-payload now encodes this URL (port 443, scheme=wss)
+4. Mobile + remote users can register / login / chat / sync against the tunnel URL — no port-forwarding, NAT/CGNAT-friendly
+5. Toggle off when you're done — URL is gone, only your LAN works again
+
+The tunnel is **persistent** until you stop it (or the sync-server exits). For 24/7 team availability host the sync-server on a small VPS instead.
+
 ---
 
 ## Roles

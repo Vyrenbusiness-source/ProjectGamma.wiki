@@ -18,18 +18,22 @@ ProjectGamma/
 │   │   ├── rule_linter.js           ← pre-cc-run guard
 │   │   ├── payload_crypto.js        ← E2E crypto (unused yet)
 │   │   ├── tls_loader.js            ← self-signed bootstrap
-│   │   └── mcp_resolver.js          ← strips MCPs with missing env
+│   │   ├── mcp_resolver.js          ← strips MCPs with missing env
+│   │   └── cloudflare_tunnel.js     ← Quick-Tunnel control (auto-downloads cloudflared)
 │   ├── mcp.json        ← MCP server configs
+│   ├── bin/            ← cloudflared binary (auto-downloaded, gitignored)
 │   └── tests/          ← node:test based unit tests
 ├── desktop-app/        ← React/JSX in-browser (Babel-standalone, no build step)
 │   ├── index.html
-│   ├── app.js
-│   └── components/
+│   ├── app.jsx                       ← main: Sidebar · MainHead · ScreenOverview · …
+│   ├── project_settings_modal.jsx    ← per-project beschreibung/tech/pfad/ziele/dateien
+│   ├── members_modal.jsx · team_panel.jsx · more_menu.jsx · …
+│   └── (no build step)
 ├── mobile-app/         ← Flutter
 │   ├── lib/
 │   │   ├── main.dart
 │   │   ├── sync_client.dart         ← InheritedWidget WS+HTTP wrapper
-│   │   └── screens/                 ← pairing, projects, tasks, team, settings
+│   │   └── screens/                 ← pairing, projects, tasks, team, settings, project_details
 │   └── pubspec.yaml
 └── shared-models/      ← codegen for Task/Idea/RuleDiff/Conflict (WIP)
     ├── schemas.json
@@ -50,10 +54,11 @@ Env vars (optional):
 - `PG_TLS=1` — enable self-signed HTTPS (uses `tls_loader.js`)
 
 ### Desktop
+The sync-server serves the desktop-app static at `/`, so just opening `http://localhost:7892/` after `node server.js` is enough. If you want a separate dev-server (e.g. for live-reload via a different tool):
 ```bash
 cd desktop-app
 python -m http.server 7891
-# open http://localhost:7891
+# open http://localhost:7891 — sync-client falls back to localhost:7892 for the API
 ```
 
 ### Mobile
