@@ -153,6 +153,16 @@ Returns running jobs, **filtered per session**.
 ### `POST /api/cc/suggest`, `POST /api/cc/bughunt`
 Triggers a one-shot analysis (read-only Claude call). Member access required.
 
+### `POST /api/cc/summarize`
+Shortens a long description to a single line (~120 chars). Used by the
+"✨ ai-kürzen" button in the project-details modal. Member access required.
+```json
+{ "projectId": "...", "text": "<optional, defaults to project.descriptionLong or .description>", "maxChars": 120 }
+→ { "summary": "...", "originalLength": 7421 }
+```
+Long version is preserved in `project.descriptionLong` so it can be restored
+via the modal's "↺ lange version" button.
+
 ### `POST /api/cc/scaffold`
 AI-Scaffold for new projects. Two modes:
 ```json

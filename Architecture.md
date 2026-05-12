@@ -58,6 +58,20 @@ The project overview tab is intentionally compact — four blocks aligned with t
 
 Goals + file-tree + tech + path live in a dedicated **Project-Details modal**, reachable via `⋯ → ✎ projekt-details` or by clicking the small `ziele:` preview line under the project description.
 
+**Header bar** (above the tabs) has dedicated buttons:
+- `+ handy verbinden` — pair modal with QR + cloudflare-tunnel toggle
+- `👥 mitglieder` — member invite + role management
+- `🔐 login` — account login / register / logout
+- `⚙ settings` — global settings (API keys, Claude CLI)
+- `⋯` — more menu (sync, export, IDE-launch, delete)
+- `⌃ / ⌄` — header-collapse toggle (hides description + goals-preview + path; persisted in localStorage)
+
+The description text in the header is **clamped to one line with ellipsis** (max-width via flex). Clicking it opens the project-details modal. The flex layout uses `title-block { flex: 1; min-width: 0; }` to prevent long descriptions from pushing the buttons out of the viewport — important for projects with multi-paragraph descriptions.
+
+**Welcome state**: when there are no projects (fresh install, defaultState returns `projects: []`), the main area shows a centered card with "+ erstes projekt anlegen" CTA plus shortcuts to login + settings — no broken project-header for non-existent data.
+
+**Cloud-Code pulse**: when a project has `pendingQuestion` set (Claude emitted `<<<QUESTION>>>` and is waiting for an answer), the cloud-code tab pulses orange with a `❓` prefix until the user opens the tab. Mobile has the analogous `?`-dot on the bottom-nav cloud-icon.
+
 ## State model
 
 `state` is a single JSON blob persisted in `store.sqlite` (`kv_store` table, key=`state`).
